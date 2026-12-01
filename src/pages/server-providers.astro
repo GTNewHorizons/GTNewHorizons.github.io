@@ -3,6 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import reiznorAd from "../assets/server-providers/reiznor.webp";
 import wabbanodeAd from "../assets/server-providers/wabbanode.webp";
+
+// Both banners start at full width, so their area ratio depends on their aspect ratios.
+const wabbanodeAreaRatio =
+  (wabbanodeAd.height / wabbanodeAd.width) / (reiznorAd.height / reiznorAd.width);
+// Shrink only above 75%, targeting 74.9% to allow for browser subpixel rounding.
+const wabbanodeWidthPercent =
+  wabbanodeAreaRatio > 0.75 ? 100 * Math.sqrt(0.749 / wabbanodeAreaRatio) : 100;
 ---
 
 <BaseLayout title="Official GT:NH server providers" description="Official GT:NH server provider information.">
@@ -34,7 +41,8 @@ import wabbanodeAd from "../assets/server-providers/wabbanode.webp";
         <Image
           src={wabbanodeAd}
           alt="Wabbanode: GT:NH servers with free hourly backups, one click GTNH setup, with full Java 17-25 support and a 24 hour trial. From $7.77, with 35% off baked into the first payment; No code necessary."
-          class="mx-auto block w-full h-auto max-w-full rounded-xl"
+          class="mx-auto block h-auto max-w-full rounded-xl"
+          style={`width: ${wabbanodeWidthPercent}%`}
         />
       </a>
     </div>
