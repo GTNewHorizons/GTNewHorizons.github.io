@@ -1,12 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
-import reiznorAd from "../assets/server-providers/reiznor.webp";
+import reizorAd from "../assets/server-providers/reizor.webp";
 import wabbanodeAd from "../assets/server-providers/wabbanode.webp";
 
 // Both banners start at full width, so their area ratio depends on their aspect ratios.
 const wabbanodeAreaRatio =
-  (wabbanodeAd.height / wabbanodeAd.width) / (reiznorAd.height / reiznorAd.width);
+  (wabbanodeAd.height / wabbanodeAd.width) / (reizorAd.height / reizorAd.width);
 // Shrink only above 75%, targeting 74.9% to allow for browser subpixel rounding.
 const wabbanodeWidthPercent =
   wabbanodeAreaRatio > 0.75 ? 100 * Math.sqrt(0.749 / wabbanodeAreaRatio) : 100;
@@ -32,8 +32,8 @@ const wabbanodeWidthPercent =
     <div class="mx-auto max-w-4xl space-y-6">
       <a href="https://reizorhosting.com/gtnh-hosting" target="_blank" rel="noopener noreferrer" class="block">
         <Image
-          src={reiznorAd}
-          alt="Reizor Hosting: GT:NH servers with Ryzen 9 CPUs, dedicated resources, a version switcher, and Java optimizations. From $11.25/month; use code GTNH for 25% off your first invoice."
+          src={reizorAd}
+          alt="Reizor Hosting: GT:NH servers with Ryzen 9 CPUs, dedicated resources, a version switcher, and Java optimizations. From $1.41/GB; use code GTNH for 25% off your first invoice."
           class="mx-auto block w-full h-auto max-w-full rounded-xl"
         />
       </a>
